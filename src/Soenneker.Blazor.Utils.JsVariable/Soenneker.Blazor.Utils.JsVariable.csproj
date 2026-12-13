@@ -47,7 +47,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Blazor.Utils.Ids" Version="11.0.83" />
+        <PackageReference Include="Soenneker.Blazor.Utils.Ids" Version="11.0.84" />
         <PackageReference Include="Soenneker.Blazor.Utils.ModuleImport" Version="11.0.1966" />
     </ItemGroup>
     <ItemGroup>
