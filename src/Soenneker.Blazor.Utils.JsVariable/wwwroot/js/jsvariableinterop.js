@@ -27,6 +27,10 @@ function resolveParts(parts) {
     return current;
 }
 
+// Keep only the last validated dotted path. Resolve its value on every call.
+let lastPath = "";
+let lastParts;
+
 function parseVariableName(variableName) {
     if (typeof variableName !== "string" || variableName.trim().length === 0) {
         throw new Error("JavaScript variable name cannot be null, empty, or whitespace.");
@@ -38,11 +42,17 @@ function parseVariableName(variableName) {
         return variableName;
     }
 
+    if (variableName === lastPath) return lastParts;
+
     const parts = variableName.split(".");
     for (let i = 0; i < parts.length; i++) {
         validatePart(parts[i]);
     }
 
+    if (variableName.length <= 256) {
+        lastPath = variableName;
+        lastParts = parts;
+    }
     return parts;
 }
 
